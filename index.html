@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelaporan Pelanggaran Sekolah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 25px;
+        }
+        
+        .school-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .whatsapp-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .report-form {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: white;
+            font-size: 14px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .info-box {
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #dc3545;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .report-form {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="school-logo">S</div>
+            <h1>Sistem Pelaporan Pelanggaran Sekolah</h1>
+            <p>Laporkan pelanggaran yang terjadi di lingkungan sekolah</p>
+        </header>
+        
+        <div class="contact-info">
+            <h2>Kontak Guru Penanggung Jawab</h2>
+            <p><strong>Nama:</strong> Guru Anisa</p>
+            <p><strong>Nomor WhatsApp:</strong> 6287740979784</p>
+            <div class="whatsapp-links">
+                <a href="https://wa.me/6287740979784" class="whatsapp-link" target="_blank">Hubungi via WhatsApp</a>
+            </div>
+        </div>
+        
+        <div class="report-form">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">Formulir Pelaporan</h2>
+            <p style="margin-bottom: 20px;">Silakan isi formulir di bawah ini untuk melaporkan pelanggaran yang terjadi di sekolah.</p>
+            
+            <div class="info-box">
+                <p><strong>🚀 SISTEM OTOMATIS:</strong> Laporan akan dikirim otomatis ke WhatsApp Guru Anisa tanpa perlu menekan tombol kirim manual!</p>
+            </div>
+            
+            <div class="success-message" id="successMessage">
+                ✅ Laporan berhasil dikirim! Guru Anisa telah menerima notifikasi.
+            </div>
+            
+            <div class="error-message" id="errorMessage">
+                ❌ Terjadi kesalahan saat mengirim laporan. Silakan coba lagi.
+            </div>
+            
+            <form id="reportForm">
+                <div class="form-group">
+                    <label for="reporterName">Nama Pelapor (Opsional)</label>
+                    <input type="text" id="reporterName" placeholder="Nama Anda (jika ingin dirahasiakan, kosongkan)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationType">Jenis Pelanggaran</label>
+                    <select id="violationType" required>
+                        <option value="" disabled selected>Pilih jenis pelanggaran</option>
+                        <option value="Pelanggaran Akademik">Pelanggaran Akademik (menyontek, tidak mengerjakan tugas)</option>
+                        <option value="Pelanggaran Kedisiplinan">Pelanggaran Kedisiplinan (terlambat, bolos)</option>
+                        <option value="Pelanggaran Perilaku">Pelanggaran Perilaku (berkelahi, bullying)</option>
+                        <option value="Pelanggaran Fasilitas">Pelanggaran Terhadap Fasilitas Sekolah</option>
+                        <option value="Pelanggaran Lainnya">Pelanggaran Lainnya</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationLocation">Lokasi Kejadian</label>
+                    <input type="text" id="violationLocation" placeholder="Contoh: Ruang kelas 9A, Lapangan sekolah, dll" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="involvedStudents">Nama Siswa Terlibat</label>
+                    <input type="text" id="involvedStudents" placeholder="Nama siswa yang terlibat dalam pelanggaran" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="violationDescription">Deskripsi Pelanggaran</label>
+                    <textarea id="violationDescription" placeholder="Jelaskan secara detail kejadian pelanggaran yang terjadi" required></textarea>
+                </div>
+                
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Mengirim laporan otomatis ke WhatsApp Guru Anisa...</p>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">🚀 Kirim Laporan Otomatis</button>
+            </form>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Sistem Pelaporan Pelanggaran Sekolah. Semua hak dilindungi.</p>
+            <p>Laporan Anda akan ditangani dengan kerahasiaan oleh Guru Anisa.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('reportForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validasi sederhana
+            const violationType = document.getElementById('violationType').value;
+            const violationLocation = document.getElementById('violationLocation').value;
+            const involvedStudents = document.getElementById('involvedStudents').value;
+            const violationDescription = document.getElementById('violationDescription').value;
+            
+            if (!violationType || !violationLocation || !involvedStudents || !violationDescription) {
+                showError('Harap lengkapi semua field yang wajib diisi!');
+                return;
+            }
+            
+            // Tampilkan loading indicator
+            showLoading(true);
+            
+            // Ambil data dari form
+            const reportData = {
+                reporterName: document.getElementById('reporterName').value || 'Tidak disebutkan',
+                violationType: violationType,
+                violationLocation: violationLocation,
+                involvedStudents: involvedStudents,
+                violationDescription: violationDescription
+            };
+            
+            try {
+                // Kirim data ke backend
+                const response = await fetch('/send-report', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(reportData)
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    showSuccess('Laporan berhasil dikirim otomatis ke WhatsApp Guru Anisa!');
+                    document.getElementById('reportForm').reset();
+                } else {
+                    showError(result.message || 'Terjadi kesalahan saat mengirim laporan.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showError('Terjadi kesalahan jaringan. Silakan coba lagi.');
+            } finally {
+                showLoading(false);
+            }
+        });
+        
+        function showLoading(show) {
+            const loading = document.getElementById('loadingIndicator');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (show) {
+                loading.style.display = 'block';
+                submitBtn.disabled = true;
+                hideMessages();
+            } else {
+                loading.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        }
+        
+        function showSuccess(message) {
+            const successElement = document.getElementById('successMessage');
+            successElement.textContent = message;
+            successElement.style.display = 'block';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+        
+        function showError(message) {
+            const errorElement = document.getElementById('errorMessage');
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            document.getElementById('successMessage').style.display = 'none';
+        }
+        
+        function hideMessages() {
+            document.getElementById('successMessage').style.display = 'none';
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
